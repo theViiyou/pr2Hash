@@ -2,83 +2,85 @@ package de.bht.pr2.lab02.part1;
 
 public class Student {
 
-  public static final int TUITION_FEE = 312;
+  // -------------------------------------------
+  // Attribute
   private String name = "";
+
+  // Matrikelnummer
   private int registrationNumber = 0;
+
+  // Medieninformatik, Technische Informatik, Druck- und Medientechnik und Screen
+  // Based Media
   private String courseOfStudies = "";
 
-  public Student(String data)
-      throws StudentParseException, RegistrationNumberException, WrongCourseOfStudiesException, NotPaidTuitionFeeException {
+  // Rückmeldegebühr
+  public static final int TUITION_FEE = 312;
 
-    String[] parts = data.split(",");
+  /**
+   * This contructor parses a comma-separated row describing a student object.
+   *
+   * @param dataRow a comma-separated row describing a student object
+   * @throws StudentParseException
+   * @throws RegistrationNumberException
+   * @throws WrongCourseOfStudiesException
+   * @throws NotPaidTuitionFeeException
+   */
+  public Student(String dataRow) throws StudentParseException, RegistrationNumberException,
+      WrongCourseOfStudiesException, NotPaidTuitionFeeException {
+
+    if (dataRow == null || dataRow.isBlank()) {
+      throw new IllegalArgumentException("Datenrow ist leer oder null");
+    }
+
+    String[] parts = dataRow.split(",");
 
     if (parts.length != 4) {
-      throw new StudentParseException("Not enough parts in data: '" + data + "'.");
+      throw new StudentParseException("Fehlerhafte Zeile: " + dataRow);
     }
 
-    name = parts[0];
+    this.name = parts[0];
 
     try {
-      registrationNumber = Integer.parseInt(parts[1]);
+      this.registrationNumber = Integer.parseInt(parts[1]);
     } catch (NumberFormatException e) {
-      throw new RegistrationNumberException(
-          "Not a valid registration number in data: '" + data + "'.");
+      throw new RegistrationNumberException(e.getMessage());
     }
 
+    if (this.registrationNumber < 70000 || this.registrationNumber > 79999) {
+      throw new RegistrationNumberException(this.name + " ist nicht im richtigen Format");
+    }
     courseOfStudies = parts[2];
 
-    if (!courseOfStudies.equalsIgnoreCase("Medieninformatik") &&
-        !courseOfStudies.equalsIgnoreCase("Technische Informatik") &&
-        !courseOfStudies.equalsIgnoreCase("Druck- und Medientechnik") &&
-        !courseOfStudies.equalsIgnoreCase("Screen Based Media")) {
-      throw new WrongCourseOfStudiesException(
-          "Course of studies \"" + courseOfStudies + "\" does not belong to Fachbereich VI.");
+    if (!this.courseOfStudies.equalsIgnoreCase("Medieninformatik")
+        && !this.courseOfStudies.equalsIgnoreCase("Technische Informatik")
+        && !this.courseOfStudies.equalsIgnoreCase("Druck- und Medientechnik")
+        && !this.courseOfStudies.equalsIgnoreCase("Screen Based Media")) {
+      throw new WrongCourseOfStudiesException(this.courseOfStudies + " wird nicht angeboten.");
     }
 
-    int tuitionPaid = -1;
-    try {
-      tuitionPaid = Integer.parseInt(parts[3]);
-    } catch (NumberFormatException e) {
-      throw new StudentParseException("Wrong tuition paid in data: '" + data + "'.");
+    int fee = Integer.parseInt(parts[3]);
+    if (TUITION_FEE - fee != 0) {
+      int balance = TUITION_FEE - fee;
+      throw new NotPaidTuitionFeeException("Es fehlen noch (" + balance + ") EURO.");
     }
 
-    int toBePaid = TUITION_FEE - tuitionPaid;
-    if (toBePaid > 0) {
-      throw new NotPaidTuitionFeeException(
-          "Student still has to pay " + toBePaid + " € tuition fee.");
-    }
   }
 
   public String getName() {
-    return name;
-  }
-
-  public void setName(String name) {
-    this.name = name;
+    return this.name;
   }
 
   public int getRegistrationNumber() {
-    return registrationNumber;
-  }
-
-  public void setRegistrationNumber(int registrationNumber) {
-    this.registrationNumber = registrationNumber;
+    return this.registrationNumber;
   }
 
   public String getCourseOfStudies() {
-    return courseOfStudies;
-  }
-
-  public void setCourseOfStudies(String courseOfStudies) {
-    this.courseOfStudies = courseOfStudies;
+    return this.courseOfStudies;
   }
 
   @Override
   public String toString() {
-    return "Student [" +
-        "name='" + name +
-        ", registrationNumber=" + registrationNumber +
-        ", courseOfStudies='" + courseOfStudies +
-        ']';
+    return "Student [name=" + this.name + ", registrationNumber=" + this.registrationNumber + ", courseOfStudies="
+        + this.courseOfStudies + "]";
   }
 }

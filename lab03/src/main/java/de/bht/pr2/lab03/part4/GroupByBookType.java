@@ -43,7 +43,7 @@ public class GroupByBookType {
 
 		Set<Buch> buecherSet = new HashSet<>(buecherList);
 
-		// printUniqueBooksByType(buecherSet, "Buecher Anzahl: ", "Buch: ");
+		//printUniqueBooksByType(buecherSet, "Buecher Anzahl: ", "Buch: ");
 
 		printUniqueBooksByType(toEbuecher(buecherSet), "Buecher Anzahl: ", "Ebuch: ");
 		System.out.println();

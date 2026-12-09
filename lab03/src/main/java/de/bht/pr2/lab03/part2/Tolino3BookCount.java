@@ -23,7 +23,8 @@ public class Tolino3BookCount {
 
     Set<Buch> buecherSet = new HashSet<>(buecherList);
 
-    filterTolinoversionEbooks(toEbuecher(buecherSet), 2);
+
+    filterTolinoversionEbooks(toEbuecher(buecherSet), 3);
   }
 
   // ----------------------------------------------------------------------------------------------------------

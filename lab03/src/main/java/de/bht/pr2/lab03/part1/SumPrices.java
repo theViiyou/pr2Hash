@@ -69,5 +69,7 @@ public class SumPrices {
     System.out.printf("Summe Buch: %.2f%n", sumB);
     System.out.printf("Summe Ebuch: %.2f%n", sumE);
     System.out.printf("Summe Hoerbuch: %.2f%n", sumH);
+
+    System.out.println(buecher);
   }
 }
