@@ -41,11 +41,21 @@ public class Lab1Main {
     // Create a list of Student-Objects
     List<Student> students = new ArrayList<Student>();
 
-    // Parse each line ...
     for (String datenZeile : data) {
-      // ... and try to create a Student object
-      Student student = new Student(datenZeile);
-      students.add(student);
+
+      try {
+        Student student = new Student(datenZeile);
+        students.add(student);
+      } catch (StudentParseException e) {
+        System.out.println(e.getMessage());
+      } catch (RegistrationNumberException e) {
+       System.out.println( e.getMessage());
+      } catch (WrongCourseOfStudiesException e) {
+        System.out.println(e.getMessage());
+      } catch (NotPaidTuitionFeeException e) {
+        System.out.println(e.getMessage());
+      }
+
     }
 
     // Print all students which could be parsed
@@ -53,5 +63,7 @@ public class Lab1Main {
     for (Student student : students) {
       System.out.println(student);
     }
+
   }
+
 }
